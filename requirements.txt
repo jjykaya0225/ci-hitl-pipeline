@@ -1,0 +1,31 @@
+# CI/HITL 파이프라인 — 실행에 필요한 패키지
+# 개발·검증에 쓴 버전을 하한으로 고정했다. python 3.13 에서 확인.
+#
+#   pip install -r requirements.txt
+
+# 데이터 처리
+pandas>=2.2
+numpy>=2.1
+pyarrow>=19.0          # parquet 입출력
+
+# 통계 · 머신러닝
+scipy>=1.15             # 연결성분, 계층군집, 카이제곱
+scikit-learn>=1.6       # AUROC, 교차검증, 군집 (검증용)
+
+# 검색
+sentence-transformers>=6.0   # 문장 임베딩 (torch 를 함께 설치한다)
+faiss-cpu>=1.11              # 벡터 색인
+
+# 시각화 · 산출물
+matplotlib>=3.9
+python-docx>=1.1        # 조치안 보고서 docx 출력
+
+# 데이터 내려받기 (01_load.py 실행 시에만 필요)
+kagglehub>=0.3
+
+# LLM 조치안 생성 (06_answer.py --eval 실행 시에만 필요)
+# 키 없이 전체 흐름만 보려면 --mock 을 쓰면 되고, 그때는 없어도 된다.
+anthropic>=0.40
+
+# 데모 대시보드 (app.py 실행 시에만 필요)
+streamlit>=1.40

@@ -1,0 +1,127 @@
+<!doctype html><html lang='ko'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>웨이퍼 결함 조치안 보고서</title><style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#d1d9e0;--bg:#ffffff;--soft:#f6f8fa;--acc:#0b5394}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}
+.meta{color:var(--sub);font-size:13px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:24px}
+.kpi span{font-size:12.5px;color:var(--sub)}
+.legend{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13.5px}
+.legend div{margin:3px 0}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+table.idx{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;margin-top:14px}
+table.idx th,table.idx td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.idx th{background:var(--soft);white-space:nowrap}
+table.idx td:nth-child(-n+3),table.ref td:nth-child(-n+3),table.ref th{white-space:nowrap}
+table.idx a{color:var(--acc);text-decoration:none;font-weight:700}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden;break-inside:avoid}
+.card .hd{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+.card .hd h2{margin:0;font-size:18px}
+.card .hd .ci{color:var(--sub);font-size:13px}
+.card .bd{padding:12px 16px}
+.k{font-size:12.5px;font-weight:700;color:var(--sub);margin:10px 0 2px}
+.ev{display:flex;flex-wrap:wrap;gap:6px}
+.ev span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12.5px}
+ol.acts{margin:4px 0 0;padding-left:22px}
+ol.acts li{margin:4px 0}
+.cite{font-size:12.5px;color:var(--acc);white-space:nowrap}
+.warn{background:#fff4d6;border-left:4px solid #9a6700;padding:8px 12px;border-radius:4px;font-size:14px;margin-top:10px}
+.stop{background:#fdecea;border-left:4px solid #b42318;padding:8px 12px;border-radius:4px;font-size:14px}
+table.ref{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+table.ref th,table.ref td{border-top:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table.ref th{color:var(--sub);font-weight:700}
+.chk{font-size:13px;margin-top:10px}
+.eval{font-size:12px;color:var(--sub);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+@media (max-width:600px){table.ref td:nth-child(4),table.ref th:nth-child(4){display:none}}
+@media print{body{background:#fff}.card{border-color:#999}}
+</style></head><body><div class='wrap'>
+<h1>웨이퍼 결함 조치안 보고서</h1>
+<div class='meta'>생성 2026-12-11 12:08 · 원본 answer_mock.jsonl · 모델 mock · 자동 처리 기준 신뢰도 0.60</div>
+<div class='kpis'><div class='kpi'><b>5</b><span>접수된 웨이퍼</span></div><div class='kpi'><b style='color:#1a7f37'>3</b><span>조치안 (근거 일치)</span></div><div class='kpi'><b style='color:#9a6700'>0</b><span>조치안 · 검토 필요</span></div><div class='kpi'><b style='color:#b42318'>2</b><span>엔지니어 확인 필요</span></div><div class='kpi'><b>3/3</b><span>인용 검증 통과</span></div></div>
+<div class='legend'><b>읽는 법</b><div><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span> 과거 사례가 한 원인을 가리킴. 순서대로 점검</div><div><span class="pill" style="color:#9a6700;background:#fff4d6">조치안 · 엔지니어 검토 필요</span> AI가 조치안을 냈지만 근거가 엇갈린다고 스스로 표시함. 주의 문구를 먼저 읽을 것</div><div><span class="pill" style="color:#b42318;background:#fdecea">엔지니어 확인 필요</span> 과거 기록과 수치가 맞지 않아 AI에 묻지 않음. 참고 사례만 첨부</div><div><span class="pill" style="color:#ffffff;background:#b42318">사용 금지 · 인용 검증 실패</span> AI가 없는 사례를 인용함. 내용을 쓰지 말 것</div><div style='color:#59636e;margin-top:4px'>조치마다 붙은 사례 번호(WM-xxxxx)는 실제 검색된 과거 기록이며, 프로그램이 번호를 다시 대조해 확인했습니다. 단, 조치 내용이 맞는지는 현장 확인이 필요합니다.</div></div>
+<table class='idx'><tr><th>웨이퍼</th><th>판정</th><th>신뢰도</th><th>한 줄 요약</th></tr>
+<tr><td><a href='#WM-00084'>WM-00084</a></td><td><span class="pill" style="color:#b42318;background:#fdecea">엔지니어 확인 필요</span></td><td>0.54</td><td>처음 보는 유형 가능성 → 엔지니어 확인</td></tr>
+<tr><td><a href='#WM-00020'>WM-00020</a></td><td><span class="pill" style="color:#b42318;background:#fdecea">엔지니어 확인 필요</span></td><td>0.49</td><td>처음 보는 유형 가능성 → 엔지니어 확인</td></tr>
+<tr><td><a href='#WM-00002'>WM-00002</a></td><td><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span></td><td>0.90</td><td>웨이퍼 최외곽 링 영역의 공정 균일도 이상. 엣지 배제(edge exclusion) 설정, 포커스 링 마…</td></tr>
+<tr><td><a href='#WM-00006'>WM-00006</a></td><td><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span></td><td>0.78</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지…</td></tr>
+<tr><td><a href='#WM-00007'>WM-00007</a></td><td><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span></td><td>0.69</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또…</td></tr>
+</table>
+<div class='card' id='WM-00084'><div class='hd'><h2>WM-00084</h2><span class="pill" style="color:#b42318;background:#fdecea">엔지니어 확인 필요</span><span class='ci'>신뢰도 0.54 / 기준 0.60</span></div><div class='bd'>
+<div class='k'>측정값</div><div class='ev'><span>불량률 50.3%</span><span>외곽 집중도 0.17</span><span>중심 집중도 0.07</span><span>도넛 점수 1.80</span><span>결함 덩어리 수 48</span><span>최대 덩어리 비율 0.84</span></div>
+<div class='k'>판정 이유</div><div class='stop'>과거 기록 중 수치가 충분히 가까운 사례가 없습니다. 처음 보는 유형일 수 있어 AI 조치안을 만들지 않았습니다. 아래 사례는 참고만 하세요.</div>
+<div class='k'>검색된 과거 사례</div><table class='ref'><tr><th>사례</th><th>유형</th><th>유사도</th><th>당시 추정 원인</th></tr>
+<tr><td>WM-00679</td><td>Random</td><td>0.92</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00650</td><td>Random</td><td>0.92</td><td>가스 라인 내부 입자 발생. 필터 후단 오염이 의심된다.</td></tr>
+<tr><td>WM-00009</td><td>Random</td><td>0.91</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00034</td><td>Random</td><td>0.91</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00463</td><td>Random</td><td>0.91</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+</table>
+<div class='eval'>평가용 정답: 실제 유형 Donut · 사례집에 없는 유형</div>
+</div></div>
+<div class='card' id='WM-00020'><div class='hd'><h2>WM-00020</h2><span class="pill" style="color:#b42318;background:#fdecea">엔지니어 확인 필요</span><span class='ci'>신뢰도 0.49 / 기준 0.60</span></div><div class='bd'>
+<div class='k'>측정값</div><div class='ev'><span>불량률 100.0%</span><span>외곽 집중도 0.31</span><span>중심 집중도 0.10</span><span>도넛 점수 1.00</span><span>결함 덩어리 수 1</span><span>최대 덩어리 비율 1.00</span></div>
+<div class='k'>판정 이유</div><div class='stop'>과거 기록 중 수치가 충분히 가까운 사례가 없습니다. 처음 보는 유형일 수 있어 AI 조치안을 만들지 않았습니다. 아래 사례는 참고만 하세요.</div>
+<div class='k'>검색된 과거 사례</div><table class='ref'><tr><th>사례</th><th>유형</th><th>유사도</th><th>당시 추정 원인</th></tr>
+<tr><td>WM-00649</td><td>Random</td><td>0.96</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00324</td><td>Random</td><td>0.96</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00096</td><td>Random</td><td>0.96</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00007</td><td>Random</td><td>0.96</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00354</td><td>Center</td><td>0.94</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽…</td></tr>
+</table>
+<div class='eval'>평가용 정답: 실제 유형 Near-full · 사례집에 없는 유형</div>
+</div></div>
+<div class='card' id='WM-00002'><div class='hd'><h2>WM-00002</h2><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span><span class='ci'>신뢰도 0.90 / 기준 0.60</span></div><div class='bd'>
+<div class='k'>측정값</div><div class='ev'><span>불량률 16.5%</span><span>외곽 집중도 0.84</span><span>중심 집중도 0.02</span><span>도넛 점수 0.09</span><span>결함 덩어리 수 28</span><span>최대 덩어리 비율 0.82</span></div>
+<div class='k'>요약</div><div>[MOCK] 최근접 사례(WM-00652)와 같은 Edge-Ring 패턴으로 보입니다.</div>
+<div class='k'>추정 원인</div><div>웨이퍼 최외곽 링 영역의 공정 균일도 이상. 엣지 배제(edge exclusion) 설정, 포커스 링 마모, 또는 세정 시 엣지 비드 잔류가 전형적 원인.</div>
+<div class='k'>조치 순서</div><ol class='acts'>
+<li>포커스 링 마모도 및 교체 주기 확인, 엣지 배제 폭 설정값 검토, 베벨 세정 레시피 점검 <span class='cite'>근거 WM-00652, WM-00103</span></li>
+</ol>
+<div class='k'>검색된 과거 사례</div><table class='ref'><tr><th>사례</th><th>유형</th><th>유사도</th><th>당시 추정 원인</th></tr>
+<tr><td>WM-00652</td><td>Edge-Ring</td><td>1.00</td><td>웨이퍼 최외곽 링 영역의 공정 균일도 이상. 엣지 배제(edge exclusion) 설정, 포커스 링 마모, 또는 세정 시…</td></tr>
+<tr><td>WM-00103</td><td>Edge-Ring</td><td>1.00</td><td>웨이퍼 최외곽 링 영역의 공정 균일도 이상. 엣지 배제(edge exclusion) 설정, 포커스 링 마모, 또는 세정 시…</td></tr>
+<tr><td>WM-00353</td><td>Edge-Ring</td><td>1.00</td><td>베벨 세정 후 엣지 건조 불량으로 인한 워터마크 잔류.</td></tr>
+<tr><td>WM-00215</td><td>Edge-Ring</td><td>1.00</td><td>베벨 세정 후 엣지 건조 불량으로 인한 워터마크 잔류.</td></tr>
+<tr><td>WM-00207</td><td>Edge-Ring</td><td>1.00</td><td>엣지 링 영역의 플라즈마 시스 왜곡. 챔버 상부 전극과 포커스 링 간 높이 편차가 외곽 식각률을 끌어올린 경우.</td></tr>
+</table>
+<div class='chk'>✔ 인용 검증 통과 · 인용 2건 모두 검색 결과 안에 있음</div>
+<div class='eval'>평가용 정답: 실제 유형 Edge-Ring · 사례집에 있는 유형</div>
+</div></div>
+<div class='card' id='WM-00006'><div class='hd'><h2>WM-00006</h2><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span><span class='ci'>신뢰도 0.78 / 기준 0.60</span></div><div class='bd'>
+<div class='k'>측정값</div><div class='ev'><span>불량률 25.5%</span><span>외곽 집중도 0.28</span><span>중심 집중도 0.36</span><span>도넛 점수 0.16</span><span>결함 덩어리 수 55</span><span>최대 덩어리 비율 0.45</span></div>
+<div class='k'>요약</div><div>[MOCK] 최근접 사례(WM-00317)와 같은 Center 패턴으로 보입니다.</div>
+<div class='k'>추정 원인</div><div>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽다.</div>
+<div class='k'>조치 순서</div><ol class='acts'>
+<li>증착 챔버 중심부 가스 분사 노즐 점검, CMP 패드 컨디셔닝 이력 확인, 중심-엣지 두께 프로파일 재측정 <span class='cite'>근거 WM-00317, WM-00616, WM-00473</span></li>
+</ol>
+<div class='k'>검색된 과거 사례</div><table class='ref'><tr><th>사례</th><th>유형</th><th>유사도</th><th>당시 추정 원인</th></tr>
+<tr><td>WM-00317</td><td>Center</td><td>1.00</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽…</td></tr>
+<tr><td>WM-00616</td><td>Center</td><td>0.96</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽…</td></tr>
+<tr><td>WM-00473</td><td>Center</td><td>0.96</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽…</td></tr>
+<tr><td>WM-00402</td><td>Center</td><td>0.96</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽…</td></tr>
+<tr><td>WM-00327</td><td>Center</td><td>0.96</td><td>웨이퍼 중심부의 막 두께 또는 연마량 불균일. 회전 기반 공정에서 중심축 근처는 선속도가 낮아 중심-엣지 편차가 생기기 쉽…</td></tr>
+</table>
+<div class='chk'>✔ 인용 검증 통과 · 인용 3건 모두 검색 결과 안에 있음</div>
+<div class='eval'>평가용 정답: 실제 유형 Center · 사례집에 있는 유형</div>
+</div></div>
+<div class='card' id='WM-00007'><div class='hd'><h2>WM-00007</h2><span class="pill" style="color:#1a7f37;background:#e8f5ec">조치안</span><span class='ci'>신뢰도 0.69 / 기준 0.60</span></div><div class='bd'>
+<div class='k'>측정값</div><div class='ev'><span>불량률 65.1%</span><span>외곽 집중도 0.43</span><span>중심 집중도 0.08</span><span>도넛 점수 0.77</span><span>결함 덩어리 수 4</span><span>최대 덩어리 비율 0.99</span></div>
+<div class='k'>요약</div><div>[MOCK] 최근접 사례(WM-00649)와 같은 Random 패턴으로 보입니다.</div>
+<div class='k'>추정 원인</div><div>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염이 후보다.</div>
+<div class='k'>조치 순서</div><ol class='acts'>
+<li>챔버 파티클 카운트 및 클린룸 파티클 모니터 확인, 가스 라인 필터 교체 주기 점검, 웨이퍼 이송 경로 청정도 검사 <span class='cite'>근거 WM-00649, WM-00324, WM-00096</span></li>
+</ol>
+<div class='k'>검색된 과거 사례</div><table class='ref'><tr><th>사례</th><th>유형</th><th>유사도</th><th>당시 추정 원인</th></tr>
+<tr><td>WM-00649</td><td>Random</td><td>1.00</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00324</td><td>Random</td><td>1.00</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00096</td><td>Random</td><td>1.00</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00538</td><td>Random</td><td>0.96</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+<tr><td>WM-00175</td><td>Random</td><td>0.96</td><td>특정 패턴 없이 웨이퍼 전면에 흩어진 결함. 파티클 오염이 지배적이며 클린룸 환경, 가스 라인 필터, 또는 이송 경로 오염…</td></tr>
+</table>
+<div class='chk'>✔ 인용 검증 통과 · 인용 3건 모두 검색 결과 안에 있음</div>
+<div class='eval'>평가용 정답: 실제 유형 Random · 사례집에 있는 유형</div>
+</div></div>
+</div></body></html>

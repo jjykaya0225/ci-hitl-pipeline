@@ -1,0 +1,32 @@
+{
+  "mode": "live",
+  "model": "claude-opus-5-5",
+  "tau": 0.6022843304982555,
+  "routing": {
+    "dev": {
+      "n": 340,
+      "accuracy": 0.868,
+      "auto_recall": 0.931,
+      "escalate_recall": 0.662,
+      "unseen_sent_to_llm": 27
+    },
+    "test": {
+      "n": 340,
+      "accuracy": 0.821,
+      "auto_recall": 0.892,
+      "escalate_recall": 0.588,
+      "unseen_sent_to_llm": 33
+    }
+  },
+  "n_run": 20,
+  "n_auto": 16,
+  "n_escalate": 4,
+  "llm_calls": 16,
+  "generated_ok": 16,
+  "citation_pass_rate": 1.0,
+  "invalid_citations_total": 0,
+  "insufficient_flagged": 10,
+  "cited_type_matches_true": 0.688,
+  "tokens_in": 33759,
+  "tokens_out": 12041
+}

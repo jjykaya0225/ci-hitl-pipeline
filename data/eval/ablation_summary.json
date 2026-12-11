@@ -1,0 +1,43 @@
+{
+  "tau": 0.6022843304982555,
+  "weights": {
+    "num_min": 0.7,
+    "num_median": 0.1,
+    "decay_inv": 0.2
+  },
+  "confusion": {
+    "dev": {
+      "tp": 242,
+      "fn": 18,
+      "fp": 27,
+      "tn": 53,
+      "accuracy": 0.868,
+      "auto_recall": 0.931,
+      "escalate_recall": 0.662
+    },
+    "test": {
+      "tp": 232,
+      "fn": 28,
+      "fp": 33,
+      "tn": 47,
+      "accuracy": 0.821,
+      "auto_recall": 0.892,
+      "escalate_recall": 0.588
+    }
+  },
+  "signal_auc": {
+    "num_min": 0.8506,
+    "num_mean": 0.7914,
+    "num_median": 0.784,
+    "num_top1": 0.736,
+    "decay_inv": 0.6993,
+    "sim_kth": 0.697,
+    "sim_top": 0.6966,
+    "sim_mean": 0.6853,
+    "sim_band": 0.5693,
+    "representativeness": 0.5225,
+    "type_purity": 0.4749,
+    "consistency": 0.3653,
+    "cause_purity": 0.3653
+  }
+}

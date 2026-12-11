@@ -1,0 +1,44 @@
+{
+  "mode": "mock",
+  "model": "mock",
+  "tau": 0.6022843304982555,
+  "routing": {
+    "dev": {
+      "n": 340,
+      "accuracy": 0.868,
+      "auto_recall": 0.931,
+      "escalate_recall": 0.662,
+      "unseen_sent_to_llm": 27,
+      "confusion": {
+        "tp": 242,
+        "fn": 18,
+        "fp": 27,
+        "tn": 53
+      }
+    },
+    "test": {
+      "n": 340,
+      "accuracy": 0.821,
+      "auto_recall": 0.892,
+      "escalate_recall": 0.588,
+      "unseen_sent_to_llm": 33,
+      "confusion": {
+        "tp": 232,
+        "fn": 28,
+        "fp": 33,
+        "tn": 47
+      }
+    }
+  },
+  "n_run": 5,
+  "n_auto": 3,
+  "n_escalate": 2,
+  "llm_calls": 0,
+  "generated_ok": 3,
+  "citation_pass_rate": 1.0,
+  "invalid_citations_total": 0,
+  "insufficient_flagged": 0,
+  "cited_type_matches_true": 1.0,
+  "tokens_in": 0,
+  "tokens_out": 0
+}
