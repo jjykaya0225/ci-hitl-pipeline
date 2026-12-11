@@ -27,6 +27,20 @@ LLM을 부르지 않고 **엔지니어에게 넘기는(HITL)** RAG 파이프라�
 
 ---
 
+## 산출물 바로 보기
+
+6단계가 만드는 최종 산출물. GitHub 은 .html 을 렌더링하지 않고 소스로 보여주므로,
+아래 링크(htmlpreview)로 열면 실제 화면 그대로 보인다.
+
+| 보고서 | 보기 | 내려받기 |
+|---|---|---|
+| 실제 LLM 20건 호출 결과 | [HTML로 보기](https://htmlpreview.github.io/?https://github.com/jjykaya0225/ci-hitl-pipeline/blob/main/reports/action_report_live_eval.html) | [action_report_live_eval.docx](reports/action_report_live_eval.docx) |
+| API 키 없이 돌린 결과 | [HTML로 보기](https://htmlpreview.github.io/?https://github.com/jjykaya0225/ci-hitl-pipeline/blob/main/reports/action_report_mock.html) | [action_report_mock.docx](reports/action_report_mock.docx) |
+
+리스크 등급, 근거 사례 ID, CI 하위 점수, 인용 검증 결과가 한 장에 들어 있다.
+
+---
+
 ## 파이프라인
 
 ```

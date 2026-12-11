@@ -373,7 +373,9 @@ def build(src: Path, eval_info: bool = True) -> tuple[Path, Path]:
     cases = load_cases()
     S = summarize(recs, summ)
     OUT_DIR.mkdir(exist_ok=True)
-    stem = "조치안_보고서_" + src.stem.replace("answer_", "")
+    # 파일명은 영문으로 둔다. GitHub/htmlpreview 에서 URL 인코딩 문제가 없도록.
+    # 보고서 안의 제목과 본문은 한국어 그대로다.
+    stem = "action_report_" + src.stem.replace("answer_", "")
     hp, dp = OUT_DIR / f"{stem}.html", OUT_DIR / f"{stem}.docx"
     hp.write_text(to_html(recs, cases, S, src.name, eval_info), encoding="utf-8")
     to_docx(recs, cases, S, src.name, eval_info, dp)
