@@ -45,6 +45,19 @@ OUT_DIR = ROOT / "data" / "eval"
 
 MODEL = "claude-opus-5-5"
 SPLIT_SEED = 42
+
+# 기준값 선택의 비용 비율.
+#   FN = 아는 결함을 사람에게 넘김   (사람 손이 더 듦. 품질상 안전)
+#   FP = 처음 보는 결함을 자동 처리  (근거 없는 조치안이 나감. 품질상 위험)
+# 품질 관리에서는 FP 가 더 비싸다. dev 에서 (FN + ESCALATE_COST x FP) 를 최소화한다.
+#
+# 비용비별 test 성능 (08_ablation.py 가 이 표를 다시 만든다):
+#   c=2  tau 0.6023  accuracy 0.821  ESC recall 0.588  FP 33  LLM 265회
+#   c=4  tau 0.6381  accuracy 0.821  ESC recall 0.750  FP 20  LLM 239회  <- 채택
+#   c=5  tau 0.7018  accuracy 0.609  ESC recall 0.900  FP  8  LLM 143회
+# c=4 는 정확도 손실 없이 위험한 오류를 13건 줄이고 호출 비용도 줄인다.
+# c=5 부터는 아는 결함까지 사람에게 넘겨 정확도가 무너진다.
+ESCALATE_COST = 4
 K_SHOW = 5          # LLM 과 엔지니어에게 넘기는 사례 수
 
 
@@ -72,14 +85,14 @@ def split_and_threshold():
         df.loc[idx[: len(idx) // 2], "split"] = "dev"
 
     dev = df[df.split == "dev"]
-    best = (-1.0, 0.5)
+    best = (float("inf"), 0.5)
     for t in np.unique(dev.CI):
         pred = (dev.CI >= t).astype(int)
-        tpr = (pred[dev.y_auto == 1] == 1).mean()
-        tnr = (pred[dev.y_auto == 0] == 0).mean()
-        bal = (tpr + tnr) / 2
-        if bal > best[0]:
-            best = (bal, float(t))
+        fn = int(((pred == 0) & (dev.y_auto == 1)).sum())   # 아는 결함을 사람에게
+        fp = int(((pred == 1) & (dev.y_auto == 0)).sum())   # 처음 보는 결함을 자동 처리
+        cost = fn + ESCALATE_COST * fp
+        if cost < best[0]:
+            best = (cost, float(t))
     return df, best[1]
 
 

@@ -1,5 +1,5 @@
 {
-  "tau": 0.6022843304982555,
+  "tau": 0.6381224264339166,
   "weights": {
     "num_min": 0.7,
     "num_median": 0.1,
@@ -7,22 +7,22 @@
   },
   "confusion": {
     "dev": {
-      "tp": 242,
-      "fn": 18,
-      "fp": 27,
-      "tn": 53,
-      "accuracy": 0.868,
-      "auto_recall": 0.931,
-      "escalate_recall": 0.662
+      "tp": 213,
+      "fn": 47,
+      "fp": 19,
+      "tn": 61,
+      "accuracy": 0.806,
+      "auto_recall": 0.819,
+      "escalate_recall": 0.762
     },
     "test": {
-      "tp": 232,
-      "fn": 28,
-      "fp": 33,
-      "tn": 47,
+      "tp": 219,
+      "fn": 41,
+      "fp": 20,
+      "tn": 60,
       "accuracy": 0.821,
-      "auto_recall": 0.892,
-      "escalate_recall": 0.588
+      "auto_recall": 0.842,
+      "escalate_recall": 0.75
     }
   },
   "signal_auc": {

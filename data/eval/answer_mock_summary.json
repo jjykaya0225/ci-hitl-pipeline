@@ -1,32 +1,32 @@
 {
   "mode": "mock",
   "model": "mock",
-  "tau": 0.6022843304982555,
+  "tau": 0.6381224264339166,
   "routing": {
     "dev": {
       "n": 340,
-      "accuracy": 0.868,
-      "auto_recall": 0.931,
-      "escalate_recall": 0.662,
-      "unseen_sent_to_llm": 27,
+      "accuracy": 0.806,
+      "auto_recall": 0.819,
+      "escalate_recall": 0.762,
+      "unseen_sent_to_llm": 19,
       "confusion": {
-        "tp": 242,
-        "fn": 18,
-        "fp": 27,
-        "tn": 53
+        "tp": 213,
+        "fn": 47,
+        "fp": 19,
+        "tn": 61
       }
     },
     "test": {
       "n": 340,
       "accuracy": 0.821,
-      "auto_recall": 0.892,
-      "escalate_recall": 0.588,
-      "unseen_sent_to_llm": 33,
+      "auto_recall": 0.842,
+      "escalate_recall": 0.75,
+      "unseen_sent_to_llm": 20,
       "confusion": {
-        "tp": 232,
-        "fn": 28,
-        "fp": 33,
-        "tn": 47
+        "tp": 219,
+        "fn": 41,
+        "fp": 20,
+        "tn": 60
       }
     }
   },

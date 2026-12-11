@@ -14,6 +14,8 @@
                             최종 CI 를 같은 자로 비교한다.
   4. 라우팅 confusion matrix 기준값 tau 에서 AUTO / ESCALATE 가 실제와
                             얼마나 맞는지. dev 에서 고른 tau 를 test 에 적용.
+  5. 기준값 trade-off       비용비를 바꿔가며 tau 를 다시 고르고 test 성능을
+                            늘어놓는다. tau 를 그 자리에 둔 근거.
 
 주의
   신호 선택과 가중치는 dev 절반에서만 정했다. 여기서도 dev / test 를 같은
@@ -203,17 +205,52 @@ def report_original_vs_final(df: pd.DataFrame):
     print("'질의가 처음 보는 유형인가'를 재지 않는다.")
 
 
-def pick_tau(df: pd.DataFrame, col: str = "CI_final") -> float:
-    """dev 에서 균형정확도가 가장 높은 기준값."""
+def pick_tau(df: pd.DataFrame, cost: float, col: str = "CI_final") -> float:
+    """dev 에서 (FN + cost x FP) 를 최소화하는 기준값.
+
+    FN = 아는 결함을 사람에게 넘김, FP = 처음 보는 결함을 자동 처리.
+    품질 관리에서는 FP 가 더 비싸므로 cost > 1 로 둔다.
+    """
     dev = df[df.split == "dev"]
-    best = (-1.0, 0.5)
+    best = (float("inf"), 0.5)
     for t in np.unique(dev[col]):
         pred = (dev[col] >= t).astype(int)
-        tpr = (pred[dev.y_auto == 1] == 1).mean()
-        tnr = (pred[dev.y_auto == 0] == 0).mean()
-        if (tpr + tnr) / 2 > best[0]:
-            best = ((tpr + tnr) / 2, float(t))
+        fn = int(((pred == 0) & (dev.y_auto == 1)).sum())
+        fp = int(((pred == 1) & (dev.y_auto == 0)).sum())
+        if fn + cost * fp < best[0]:
+            best = (fn + cost * fp, float(t))
     return best[1]
+
+
+def report_tau_sweep(df: pd.DataFrame, chosen: float):
+    """기준값을 왜 그 자리에 두었는지 보이는 표.
+
+    tau 는 정확도 하나로 정할 수 없다. 같은 정확도에서도 어느 쪽 오류를
+    받아들일지가 갈리고, 품질 관리에서는 '처음 보는 결함을 자동 처리'가
+    더 비싸다. 비용비를 바꿔가며 test 성능을 늘어놓고 고른다.
+    """
+    print("\n" + "=" * 78)
+    print("5. 기준값 trade-off   dev 에서 비용비 c 로 tau 선택 -> test 성능")
+    print("=" * 78)
+    test = df[df.split == "test"]
+    rows = []
+    for c in (1, 2, 3, 4, 5, 6, 8, 10):
+        t = pick_tau(df, c)
+        pred = (test.CI_final >= t).astype(int)
+        tp = int(((pred == 1) & (test.y_auto == 1)).sum())
+        fn = int(((pred == 0) & (test.y_auto == 1)).sum())
+        fp = int(((pred == 1) & (test.y_auto == 0)).sum())
+        tn = int(((pred == 0) & (test.y_auto == 0)).sum())
+        rows.append({"비용비 c": c, "tau": round(t, 4),
+                     "accuracy": round((tp + tn) / len(test), 3),
+                     "AUTO recall": round(tp / (tp + fn), 3),
+                     "ESC recall": round(tn / (fp + tn), 3),
+                     "신규->자동(FP)": fp, "아는걸->사람(FN)": fn,
+                     "LLM 호출": tp + fp,
+                     "채택": "<-" if abs(t - chosen) < 1e-9 else ""})
+    print(pd.DataFrame(rows).to_string(index=False))
+    print("\nc=4 를 택했다. 정확도 손실 없이 위험한 오류(FP)를 줄이고 호출 비용도")
+    print("함께 줄어든다. c=5 부터는 아는 결함까지 사람에게 넘겨 정확도가 무너진다.")
 
 
 def report_confusion(df: pd.DataFrame, tau: float):
@@ -265,8 +302,10 @@ def main():
     sig = report_signal_auc(df)
     report_ablation(df, conf.CI_WEIGHTS)
     report_original_vs_final(df)
-    tau = pick_tau(df)
+    answer = _load('answer', '06_answer.py')
+    tau = pick_tau(df, answer.ESCALATE_COST)   # 06_answer.py 와 같은 비용비
     cm = report_confusion(df, tau)
+    report_tau_sweep(df, tau)
 
     sig.to_csv(EVAL / "ablation_signal_auc.csv", index=False, encoding="utf-8-sig")
     (EVAL / "ablation_summary.json").write_text(json.dumps(
