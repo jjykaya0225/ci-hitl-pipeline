@@ -49,9 +49,13 @@ def boot():
     hold = [json.loads(l) for l in open(HOLDOUT, encoding="utf-8")]
     R = retrieve.Retriever()
     ci = conf.ConfidenceIndex(rows)
-    tau = 0.6023
+    # 기준값은 08_ablation.py 가 dev 에서 고른 값을 그대로 쓴다.
+    # 파일이 없을 때만 쓰는 대비값이라 숫자를 직접 적지 않고 06 에서 읽어온다.
     if ABLATION.exists():
         tau = json.loads(ABLATION.read_text(encoding="utf-8"))["tau"]
+    else:
+        answer = _load("answer", "06_answer.py")
+        df, tau = answer.split_and_threshold()
     return R, ci, conf, rows, hold, tau
 
 
