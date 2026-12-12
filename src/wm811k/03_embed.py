@@ -97,7 +97,12 @@ def main():
     D, I = index.search(V, K + 1)
     I = I[:, 1:]                                  # 자기 자신 제외
     hit = (labels[I] == labels[:, None])
-    chance = float(np.mean([(labels == l).mean() for l in labels]))
+    # 무작위 기준은 측정과 같은 조건이어야 한다. precision@k 는 질의 자신을
+    # 후보에서 빼므로(fill_diagonal/exclude), 기준값도 자기 자신을 뺀
+    # (같은 유형 수 - 1) / (전체 - 1) 로 계산한다. 포함해서 재면 0.148,
+    # 제외하면 0.146 이고, 무작위 검색 몬테카를로 2000회가 후자와 일치한다.
+    n = len(labels)
+    chance = float(np.mean([((labels == l).sum() - 1) / (n - 1) for l in labels]))
     print(f"[검증2] precision@{K}: {hit.mean():.3f}   (무작위 {chance:.3f})")
 
     # --- 검증 3: 홀드아웃은 색인에 없는가 ---------------------------------

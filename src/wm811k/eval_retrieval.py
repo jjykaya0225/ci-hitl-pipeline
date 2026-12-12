@@ -62,7 +62,12 @@ def main():
     Q = V if field == "search_text" else model.encode(
         [r["narrative"] for r in rows], normalize_embeddings=True, batch_size=32)
 
-    chance = float(np.mean([(labels == l).mean() for l in labels]))
+    # 무작위 기준은 측정과 같은 조건이어야 한다. precision@k 는 질의 자신을
+    # 후보에서 빼므로(fill_diagonal/exclude), 기준값도 자기 자신을 뺀
+    # (같은 유형 수 - 1) / (전체 - 1) 로 계산한다. 포함해서 재면 0.148,
+    # 제외하면 0.146 이고, 무작위 검색 몬테카를로 2000회가 후자와 일치한다.
+    n = len(labels)
+    chance = float(np.mean([((labels == l).sum() - 1) / (n - 1) for l in labels]))
     fair = precision_at_k(Q, V, labels).mean()
 
     # 참고용 누출 기준선: 리포트 전체(text)를 색인·질의하면 본문 첫 줄의
